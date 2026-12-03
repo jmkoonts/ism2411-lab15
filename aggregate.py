@@ -88,3 +88,38 @@ plt.close()
 print("Question: The revenue is skewed to the right because some large orders let the data trail a bit to the right of the mean.")
 
 #Exercise 4: Your own business question
+print("\nWhat days of the week generate the most revenue?")
+
+days_order = [
+    "Monday", 
+    "Tuesday", 
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday", 
+]
+
+df["day_of_week"] = df["order_date"].dt.day_name()
+dow_revenue = (
+    df.groupby("day_of_week")["revenue"]
+    .sum()
+    .reindex(days_order, fill_value = 0)
+    .reset_index()
+)
+
+print("\nTotal Revenue by Day of the Week:")
+print(dow_revenue)
+
+fig, ax = plt.subplots(figsize = (9, 5))
+ax.bar(dow_revenue["day_of_week"], dow_revenue["revenue"], color = "#6a4c93")
+ax.set_title("Total Revenue by Day of Week")
+ax.set_xlabel("Day of Week")
+ax.set_ylabel("Total Revenue ($)")
+plt.xticks(rotation = 30, ha = "right")
+plt.tight_layout()
+plt.savefig("charts/q4_revenue_by_DOW.png", dpi = 300)
+plt.close()
+
+print("-------------")
+print("Thursday generates the most revenue")
