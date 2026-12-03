@@ -123,3 +123,61 @@ plt.close()
 
 print("-------------")
 print("Thursday generates the most revenue")
+
+#Exercise 5: Replacing Chart
+region_revenue = (
+    df.groupby("region")["revenue"]
+    .sum()
+    .reset_index()
+    .sort_values("revenue", ascending = False)
+)
+
+print(region_revenue)
+
+fig, ax = plt.subplots(figsize = (8, 5))
+sns.barplot(
+    data = region_revenue,
+    x = "region", 
+    y = "revenue", 
+    hue = "region", 
+    palette = "Blues_d", 
+    legend = False, 
+    ax = ax
+)
+
+ax.set_title("Total Revenue by Region")
+ax.set_xlabel("Region")
+ax.set_ylabel("Total Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q1_seaborn_revenue_by_region.png", dpi = 300)
+plt.close()
+
+#Explanation
+print("-------------")
+print("The only visual diference is the color grading of the bars is not one color it is at a gradient. Looks a little more appealing because of the variety and diferences in the bars")
+print("-------------")
+
+#Exercise 6: Multiple aggregations
+region_summary = (
+    df.groupby("region")
+    .agg(
+        total_revenue = ("revenue", "sum"), 
+        order_count = ("revenue", "count"), 
+    )
+    .reset_index()
+)
+
+region_summary["avg_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print("\nRegion Summary (Total Revenue, Order Count, Average Order Value):")
+print(region_summary.sort_values("total_revenue", ascending = False))
+
+#Exercise 6 Written Answers ->>
+print("-------------")
+print("The South has the most orders: 1465 Orders")
+print("Highest avg order value is the North: $453.99")
+print("-------------")
+
+
